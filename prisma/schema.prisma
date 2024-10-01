@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Gateway{
+  id Int @id @default(autoincrement())
+  name String
+  user Int
+  status Boolean @default(true)
+  Nodes Nodes[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt  
+
+  User User[]
+}
+
+model Nodes{
+  id Int @id @default(autoincrement())
+  name String
+  variable String
+  variableId Int
+  lat Float
+  long Float
+  gateway Gateway @relation(fields: [gatewayId], references: [id])
+  gatewayId Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt  
+
+  nodeMonitoring NodeMonitoring?
+}
+
+model NodeMonitoring{
+  id Int @id @default(autoincrement())
+  node Nodes @relation(fields: [nodeId], references: [id])
+  nodeId Int @unique
+
+  measurement Float
+
+  dateTime DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt  
+}
+
+model Variables{
+  id Int @id @default(autoincrement())
+  description String
+}
+
+model History{
+  id Int @id @default(autoincrement())
+  node Int
+  measurement Float
+  dateTime DateTime
+}
+
+model User{
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+  gateways Gateway[]
+}

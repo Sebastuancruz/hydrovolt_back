@@ -1,0 +1,59 @@
+import { CreateUserDto } from './dto/create-user.dto';
+import { LoginDto } from './dto/login.dto';
+/* eslint-disable prettier/prettier */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { AuthEntity } from './entities/auth.entity';
+import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
+
+@Injectable()
+export class AuthService extends PrismaClient{
+
+  private readonly logger = new Logger('AuthService');
+
+  constructor(private jwtService: JwtService) {
+    super();
+  }
+
+  onModuleInit() {
+    this.$connect();
+    this.logger.log('DB connected');
+  }
+
+  async validateUser(loginDto:LoginDto): Promise<any> {
+
+    const { email, password } = loginDto;
+
+    const user = await this.user.findUnique({ where: { email } });
+    if (user && (await bcrypt.compare(password, user.password))) {
+      return user;
+    }
+    throw new UnauthorizedException('Invalid credentials');
+  }
+
+  async login(user: any) {
+    const payload = { userId: user.id, email: user.email };
+    return {
+      access_token: this.jwtService.sign(payload),
+      name: user.name,
+      id: user.id
+    };
+  }
+
+  async register(createUserDto: CreateUserDto){
+    const {email, password, name} = createUserDto;
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await this.user.create({
+      data: {
+        email,
+        password: hashedPassword,
+        name
+      },
+    });
+    return user;
+  }
+
+}
