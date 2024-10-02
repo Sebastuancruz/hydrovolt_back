@@ -1,11 +1,18 @@
-import { Injectable } from '@nestjs/common';
+/* eslint-disable prettier/prettier */
+import { Injectable, OnModuleInit } from '@nestjs/common';
 import { CreateNodeDto } from './dto/create-node.dto';
 import { UpdateNodeDto } from './dto/update-node.dto';
+import { PrismaClient } from '@prisma/client';
 
 @Injectable()
-export class NodesService {
+export class NodesService  extends PrismaClient implements OnModuleInit{
+  
+  onModuleInit() {
+    this.$connect()
+  }
+
   create(createNodeDto: CreateNodeDto) {
-    return 'This action adds a new node';
+    return ""
   }
 
   findAll() {

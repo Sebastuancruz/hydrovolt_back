@@ -6,7 +6,7 @@ import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthEntity } from './entities/auth.entity';
 import { PrismaClient } from '@prisma/client';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class AuthService extends PrismaClient{
@@ -38,7 +38,8 @@ export class AuthService extends PrismaClient{
     return {
       access_token: this.jwtService.sign(payload),
       name: user.name,
-      id: user.id
+      id: user.id,
+      mensaje: 'Prueba Docker'
     };
   }
 
