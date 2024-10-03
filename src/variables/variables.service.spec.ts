@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { NodeVariablesService } from './node-variables.service';
+import { VariablesService } from './variables.service';
 
-describe('NodeVariablesService', () => {
-  let service: NodeVariablesService;
+describe('VariablesService', () => {
+  let service: VariablesService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [NodeVariablesService],
+      providers: [VariablesService],
     }).compile();
 
-    service = module.get<NodeVariablesService>(NodeVariablesService);
+    service = module.get<VariablesService>(VariablesService);
   });
 
   it('should be defined', () => {

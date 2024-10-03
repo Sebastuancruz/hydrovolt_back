@@ -9,11 +9,11 @@ export class CreateNodeDto {
 
     @IsNumber()
     @Type(() => Number)
-    public gateway: number;
+    public gatewayId: number;
 
     @IsNumber()
     @Type(() => Number)
-    public variable: number;
+    public variableId: number;
 
     @IsNumber()
     @Type(() => Number)

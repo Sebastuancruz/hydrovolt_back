@@ -1,8 +1,9 @@
 /* eslint-disable prettier/prettier */
-import { Controller, Get, Post, Body, Patch, Param, Delete} from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query} from '@nestjs/common';
 import { NodesService } from './nodes.service';
 import { CreateNodeDto } from './dto/create-node.dto';
 import { UpdateNodeDto } from './dto/update-node.dto';
+import { PaginationDto } from 'src/common';
 
 @Controller('nodes')
 export class NodesController {
@@ -13,8 +14,8 @@ export class NodesController {
   }
 
   @Get()
-  findAll() {
-    return this.nodesService.findAll();
+  findAll(@Query() paginationDto: PaginationDto) {
+    return this.nodesService.findAll(paginationDto);
   }
 
   @Get(':id')
