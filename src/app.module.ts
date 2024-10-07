@@ -8,7 +8,13 @@ import { VariablesModule } from './variables/variables.module';
 import { NodeMonitoringModule } from './node-monitoring/node-monitoring.module';
 
 @Module({
-  imports: [GatewaysModule, NodesModule, AuthModule, VariablesModule, NodeMonitoringModule],
+  imports: [
+    GatewaysModule,
+    NodesModule,
+    AuthModule,
+    VariablesModule,
+    NodeMonitoringModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

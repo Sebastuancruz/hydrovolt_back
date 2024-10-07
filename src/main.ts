@@ -13,7 +13,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const reflector = app.get(Reflector);
 
-  app.enableCors({ origin: false });
+  app.enableCors({ origin: "*", methods: "GET,HEAD,PUT,PATCH,POST,DELETE", });
 
   app.useGlobalGuards(new JwtAuthGuard(reflector));
 
