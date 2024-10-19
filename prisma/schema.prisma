@@ -46,11 +46,7 @@ model NodeMonitoring{
   id Int @id @default(autoincrement())
   node Nodes @relation(fields: [nodeId], references: [id])
   nodeId Int @unique
-
   measurement Float
-
-  dateTime DateTime
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt  
 }

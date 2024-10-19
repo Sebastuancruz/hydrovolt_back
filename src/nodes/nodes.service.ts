@@ -5,6 +5,7 @@ import { CreateNodeDto } from './dto/create-node.dto';
 import { UpdateNodeDto } from './dto/update-node.dto';
 import { PrismaClient } from '@prisma/client';
 import { PaginationDto } from 'src/common';
+import { CreateNodeMonitoringDto } from 'src/node-monitoring/dto/create-node-monitoring.dto';
 
 @Injectable()
 export class NodesService  extends PrismaClient implements OnModuleInit{
@@ -34,11 +35,22 @@ export class NodesService  extends PrismaClient implements OnModuleInit{
       throw new Error('Gateway no disponoble');
     }
     
-
-    return this.nodes.create({
+    const createNode = await this.nodes.create({
       data:createNodeDto
     })
 
+    const nodeId = createNode.id;
+
+    const nodeMonitoringData: CreateNodeMonitoringDto = {
+      nodeId,
+      measurement: 0
+    };
+
+    await this.nodeMonitoring.create({
+      data:nodeMonitoringData
+    })
+
+    return createNode;
   }
 
   async findAll(paginationDto: PaginationDto) {

@@ -1,3 +1,6 @@
+import { Public } from './../auth/public.decorator';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable prettier/prettier */
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { NodeMonitoringService } from './node-monitoring.service';
 import { CreateNodeMonitoringDto } from './dto/create-node-monitoring.dto';
@@ -7,28 +10,15 @@ import { UpdateNodeMonitoringDto } from './dto/update-node-monitoring.dto';
 export class NodeMonitoringController {
   constructor(private readonly nodeMonitoringService: NodeMonitoringService) {}
 
-  @Post()
-  create(@Body() createNodeMonitoringDto: CreateNodeMonitoringDto) {
-    return this.nodeMonitoringService.create(createNodeMonitoringDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.nodeMonitoringService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.nodeMonitoringService.findOne(+id);
-  }
-
+  @Public()
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateNodeMonitoringDto: UpdateNodeMonitoringDto) {
+  updateNodeMesurement(@Param('id') id:string, @Body() updateNodeMonitoringDto: UpdateNodeMonitoringDto) {
     return this.nodeMonitoringService.update(+id, updateNodeMonitoringDto);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.nodeMonitoringService.remove(+id);
+  @Public()
+  @Get(':id')
+  nodeMeasurement(@Param('id') id:string) {
+    return this.nodeMonitoringService.getNodeMeasurement(+id);
   }
 }

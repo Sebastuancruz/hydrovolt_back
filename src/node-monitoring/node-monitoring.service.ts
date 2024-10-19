@@ -1,26 +1,39 @@
-import { Injectable } from '@nestjs/common';
+/* eslint-disable prettier/prettier */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Injectable, OnModuleInit } from '@nestjs/common';
 import { CreateNodeMonitoringDto } from './dto/create-node-monitoring.dto';
 import { UpdateNodeMonitoringDto } from './dto/update-node-monitoring.dto';
+import { PrismaClient } from '@prisma/client';
 
 @Injectable()
-export class NodeMonitoringService {
-  create(createNodeMonitoringDto: CreateNodeMonitoringDto) {
-    return 'This action adds a new nodeMonitoring';
+export class NodeMonitoringService extends PrismaClient implements OnModuleInit{
+  
+  onModuleInit() {
+    this.$connect();
   }
-
-  findAll() {
-    return `This action returns all nodeMonitoring`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} nodeMonitoring`;
-  }
-
+  
   update(id: number, updateNodeMonitoringDto: UpdateNodeMonitoringDto) {
-    return `This action updates a #${id} nodeMonitoring`;
+    return this.nodeMonitoring.update({
+      where:{nodeId:id}, 
+      data: updateNodeMonitoringDto,
+      include:{
+        node:true
+      }
+    })
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} nodeMonitoring`;
+  async getNodeMeasurement(id: number) {
+    return this.nodeMonitoring.findUnique({
+      where:{nodeId:id},
+      include:{
+        node:{
+          select:{
+            name:true,
+            variable:true
+          }
+        }
+      }
+    })
   }
+
 }
