@@ -28,7 +28,6 @@ export class NodeMonitoringService extends PrismaClient implements OnModuleInit{
       include:{
         node:{
           select:{
-            name:true,
             variable:true
           }
         }
