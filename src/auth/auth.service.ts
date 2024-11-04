@@ -26,15 +26,22 @@ export class AuthService extends PrismaClient{
 
     const { email, password } = loginDto;
 
-    const user = await this.user.findUnique({ where: { email } });
+    const user = await this.user.findUnique({ where: { email, status:true } });
     if (user && (await bcrypt.compare(password, user.password))) {
       return user;
     }
+
     throw new UnauthorizedException('Invalid credentials');
   }
 
   async login(user: any) {
-    const payload = { userId: user.id, email: user.email };
+    const payload = { 
+      userId: user.id, 
+      email: user.email 
+    };
+
+
+
     return {
       access_token: this.jwtService.sign(payload),
       name: user.name,
