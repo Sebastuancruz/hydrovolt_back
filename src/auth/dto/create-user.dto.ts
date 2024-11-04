@@ -19,4 +19,9 @@ export class CreateUserDto {
     @IsNotEmpty()
     @ApiProperty()
     name: string;
+
+    @IsString()
+    @IsNotEmpty()
+    @ApiProperty()
+    lastname: string;
 }

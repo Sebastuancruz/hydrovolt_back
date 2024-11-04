@@ -26,4 +26,10 @@ export class AuthController {
   async register(@Body() createUserDto: CreateUserDto) {
     return this.authService.register(createUserDto);
   }
+
+  @Post('confirm/:id')
+  async confirmRegistration(@Param('id') id: string){
+    return this.authService.confirm(+id);  
+  }
+
 }

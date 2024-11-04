@@ -44,15 +44,26 @@ export class AuthService extends PrismaClient{
   }
 
   async register(createUserDto: CreateUserDto){
-    const {email, password, name} = createUserDto;
+    const {email, password, name, lastname} = createUserDto;
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await this.user.create({
       data: {
         email,
         password: hashedPassword,
-        name
+        name,
+        lastname
       },
+    });
+    return user;
+  }
+
+  async confirm(id: number){
+    const user = await this.user.update({
+      where: {id},
+      data: {
+        status: true
+      }
     });
     return user;
   }
