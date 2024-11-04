@@ -45,6 +45,7 @@ export class AuthService extends PrismaClient{
     return {
       access_token: this.jwtService.sign(payload),
       name: user.name,
+      lastname: user.lastname,
       id: user.id,
       mensaje: 'Prueba Docker'
     };

@@ -33,4 +33,9 @@ export class AuthController {
     return this.authService.confirm(+id);  
   }
 
+  @Get('users')
+  async getAllUsers(){
+    return this.authService.user.findMany();
+  }
+
 }
